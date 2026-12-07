@@ -38,7 +38,12 @@ class RequiredContributorFields
     }
 
     /**
-     * Anonymous contributors have no affiliations, so nothing is required from them.
+     * The types of contributors the fields are required for.
+     *
+     * Anonymous contributors are left out on purpose, this is a choice of this example:
+     * - The affiliations field is not shown for them, so it could not be required anyway.
+     * - The CRediT roles field is shown for them. Add ContributorType::ANONYMOUS here
+     *   to require a CRediT role from them too.
      */
     protected function getContributorTypes(): array
     {
@@ -49,7 +54,10 @@ class RequiredContributorFields
      * 1. Form: mark the fields as required.
      *
      * The form then shows the required mark, and refuses to save while the field is empty.
-     * The condition makes the field required only for these types of contributors.
+     *
+     * `isRequired` can be `true`, or a condition as here: the field is required
+     * only while the contributor type field has one of the given values.
+     * The core uses the same format, e.g. for the country in this form.
      */
     public function addToContributorForm(string $hookName, FormComponent $form): bool
     {
@@ -60,6 +68,7 @@ class RequiredContributorFields
         foreach (array_keys(self::REQUIRED_FIELDS) as $fieldName) {
             $field = $form->getField($fieldName);
             if ($field) {
+                // Not just `true`, so that anonymous contributors are not required to have a CRediT role
                 $field->isRequired = ['contributorType', $this->getContributorTypes()];
             }
         }
