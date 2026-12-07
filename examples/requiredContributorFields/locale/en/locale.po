@@ -1,0 +1,17 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "plugins.generic.backendUiExample.requiredContributorFields.affiliationRequired"
+msgstr "At least one affiliation is required."
+
+msgid "plugins.generic.backendUiExample.requiredContributorFields.creditRoleRequired"
+msgstr "At least one CRediT role is required."
+
+msgid "plugins.generic.backendUiExample.requiredContributorFields.contributorMissing.affiliations"
+msgstr "{$name} has no affiliation. Edit the contributor and add at least one."
+
+msgid "plugins.generic.backendUiExample.requiredContributorFields.contributorMissing.creditRoles"
+msgstr "{$name} has no CRediT role. Edit the contributor and add at least one."

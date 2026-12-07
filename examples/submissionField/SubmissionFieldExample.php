@@ -1,26 +1,30 @@
 <?php
 
 /**
- * @file examples/submissionForm/CustomPublicationField.php
+ * @file examples/submissionField/SubmissionFieldExample.php
  *
  * Copyright (c) 2026 Simon Fraser University
  * Copyright (c) 2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
- * @brief Adds a required field to the publication, shown under "Details"
- *  in the submission wizard and in the Title & Abstract form of the workflow.
+ * @brief Example: add a required field to the submission.
+ *
+ * The field is a property of the publication. It is shown under "Details"
+ * in the submission wizard and in the Title & Abstract form of the workflow.
  */
 
-namespace APP\plugins\generic\backendUiExample\examples\submissionForm;
+namespace APP\plugins\generic\backendUiExample\examples\submissionField;
 
 use APP\submission\Submission;
 use APP\template\TemplateManager;
 use PKP\components\forms\FieldRichTextarea;
 use PKP\components\forms\FormComponent;
 use PKP\components\forms\publication\TitleAbstractForm;
+use PKP\facades\Locale;
 use PKP\plugins\Hook;
+use PKP\plugins\Plugin;
 
-class CustomPublicationField
+class SubmissionFieldExample
 {
     /**
      * The name of the publication property.
@@ -32,10 +36,17 @@ class CustomPublicationField
     /**
      * The prefix of the locale keys of the field, see `.label` and `.description` in the locale file.
      */
-    public const LOCALE_KEY = 'plugins.generic.backendUiExample.submissionForm.customStatement';
+    public const LOCALE_KEY = 'plugins.generic.backendUiExample.submissionField.customStatement';
+
+    public function __construct(protected Plugin $plugin)
+    {
+    }
 
     public function register(): void
     {
+        // This example keeps its own locale file next to its code
+        Locale::registerPath($this->plugin->getPluginPath() . '/examples/submissionField/locale');
+
         Hook::add('Schema::get::publication', $this->addToPublicationSchema(...));
         Hook::add('Form::config::before', $this->addToDetailsForm(...));
         Hook::add('Submission::validateSubmit', $this->validateSubmit(...));
