@@ -55,6 +55,9 @@ class BackendUiExamplePlugin extends GenericPlugin {
 
 
                  $this->addRoute();
+
+                // Examples that live in their own folder, see examples/<name>/README.md
+                (new examples\submissionForm\SubmissionFormExample($this))->register();
             }
             return true;
         }

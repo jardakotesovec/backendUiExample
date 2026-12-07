@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "plugins.generic.backendUiExample.submissionForm.ethicsConsent.label"
+msgstr "Ethics and Consent"
+
+msgid "plugins.generic.backendUiExample.submissionForm.ethicsConsent.description"
+msgstr ""
+"A statement describing any necessary ethics approval, including the name of "
+"the ethics committee, reference/permit number(s) and the date approval was "
+"granted. See the <a href=\"https://example.com/editorial-policies\" "
+"target=\"_blank\">editorial policies</a> for details."
+
+msgid "plugins.generic.backendUiExample.submissionForm.aiUseDeclaration.label"
+msgstr "Declaration of AI Use"
+
+msgid "plugins.generic.backendUiExample.submissionForm.aiUseDeclaration.description"
+msgstr ""
+"A brief statement describing any AI tools used in preparation of the "
+"manuscript. Include AI tool names, versions, purpose, reasoning, and a "
+"statement of author responsibility for any AI generated content. See the <a "
+"href=\"https://example.com/editorial-policies#responsible-use-of-ai\" "
+"target=\"_blank\">policy on the responsible use of AI</a> for details."
+
+msgid "plugins.generic.backendUiExample.submissionForm.affiliationRequired"
+msgstr "At least one affiliation is required."
+
+msgid "plugins.generic.backendUiExample.submissionForm.creditRoleRequired"
+msgstr "At least one CRediT role is required."
+
+msgid "plugins.generic.backendUiExample.submissionForm.contributorMissing.affiliations"
+msgstr "{$name} has no affiliation. Edit the contributor and add at least one."
+
+msgid "plugins.generic.backendUiExample.submissionForm.contributorMissing.creditRoles"
+msgstr "{$name} has no CRediT role. Edit the contributor and add at least one."
