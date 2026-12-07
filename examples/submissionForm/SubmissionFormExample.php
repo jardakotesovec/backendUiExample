@@ -9,7 +9,7 @@
  *
  * @brief Example: customise the submission wizard from a plugin.
  *
- * - PublicationStatements adds two required statement fields to the Details step.
+ * - CustomPublicationField adds a required field to the Details step.
  * - RequiredContributorFields makes affiliations and CRediT roles required for contributors.
  *
  * Each part is independent, delete the line below to drop one of them.
@@ -31,7 +31,7 @@ class SubmissionFormExample
         // This example keeps its own locale file next to its code
         Locale::registerPath($this->plugin->getPluginPath() . '/examples/submissionForm/locale');
 
-        (new PublicationStatements())->register();
+        (new CustomPublicationField())->register();
         (new RequiredContributorFields())->register();
     }
 }
