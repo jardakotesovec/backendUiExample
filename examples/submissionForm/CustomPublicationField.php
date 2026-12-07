@@ -99,10 +99,9 @@ class CustomPublicationField
         $submission = $args[1]; /** @var Submission $submission */
 
         $locale = $submission->getData('locale');
-        $value = $submission->getCurrentPublication()->getData(self::PROP, $locale);
 
-        // The rich text editor can leave empty markup behind, e.g. <p></p>
-        if (trim(strip_tags((string) $value)) === '') {
+        // The same check as the application does for the abstract
+        if (!$submission->getCurrentPublication()->getData(self::PROP, $locale)) {
             $errors[self::PROP] = [$locale => [__('validator.required')]];
         }
 
