@@ -14,6 +14,7 @@
 namespace APP\plugins\generic\backendUiExample\examples\submissionForm;
 
 use APP\submission\Submission;
+use APP\template\TemplateManager;
 use PKP\components\forms\FieldRichTextarea;
 use PKP\components\forms\FormComponent;
 use PKP\components\forms\publication\TitleAbstractForm;
@@ -117,6 +118,7 @@ class CustomPublicationField
     public function addToReviewStep(string $hookName, array $args): bool
     {
         $params = $args[0];
+        $templateMgr = $args[1]; /** @var TemplateManager $templateMgr */
         $output = &$args[2];
 
         // The language of the panel is passed to the hook since pkp/pkp-lib#13993
@@ -124,12 +126,13 @@ class CustomPublicationField
             return Hook::CONTINUE;
         }
 
-        $output .= view('submission.review-publication-field', [
+        $templateMgr->assign([
             'prop' => self::PROP,
             'inLocale' => $params['locale'],
             'name' => __(self::LOCALE_KEY . '.label'),
             'type' => 'html',
-        ])->render();
+        ]);
+        $output .= $templateMgr->fetch('submission/review-publication-field.tpl');
 
         return Hook::CONTINUE;
     }
