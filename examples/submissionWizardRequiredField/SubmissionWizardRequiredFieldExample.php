@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @file examples/requiredContributorFields/RequiredContributorFieldsExample.php
+ * @file examples/submissionWizardRequiredField/SubmissionWizardRequiredFieldExample.php
  *
  * Copyright (c) 2026 Simon Fraser University
  * Copyright (c) 2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
- * @brief Example: make existing fields required.
+ * @brief Example: make fields of the submission wizard required.
  *
  * Makes two fields of the contributor form required, which are optional in the core:
  * the affiliations and the CRediT roles.
  */
 
-namespace APP\plugins\generic\backendUiExample\examples\requiredContributorFields;
+namespace APP\plugins\generic\backendUiExample\examples\submissionWizardRequiredField;
 
 use APP\author\Author;
 use APP\submission\Submission;
@@ -24,14 +24,14 @@ use PKP\facades\Locale;
 use PKP\plugins\Hook;
 use PKP\plugins\Plugin;
 
-class RequiredContributorFieldsExample
+class SubmissionWizardRequiredFieldExample
 {
     /**
      * The fields to require: field name => locale key of the message of the API.
      */
     public const REQUIRED_FIELDS = [
-        'affiliations' => 'plugins.generic.backendUiExample.requiredContributorFields.affiliationRequired',
-        'creditRoles' => 'plugins.generic.backendUiExample.requiredContributorFields.creditRoleRequired',
+        'affiliations' => 'plugins.generic.backendUiExample.submissionWizardRequiredField.affiliationRequired',
+        'creditRoles' => 'plugins.generic.backendUiExample.submissionWizardRequiredField.creditRoleRequired',
     ];
 
     public function __construct(protected Plugin $plugin)
@@ -41,7 +41,7 @@ class RequiredContributorFieldsExample
     public function register(): void
     {
         // This example keeps its own locale file next to its code
-        Locale::registerPath($this->plugin->getPluginPath() . '/examples/requiredContributorFields/locale');
+        Locale::registerPath($this->plugin->getPluginPath() . '/examples/submissionWizardRequiredField/locale');
 
         Hook::add('Form::config::before', $this->addToContributorForm(...));
         Hook::add('Author::validate', $this->validateContributor(...));
@@ -135,7 +135,7 @@ class RequiredContributorFieldsExample
                 if (!$this->hasItems($author->getData($fieldName))) {
                     // The review step lists everything in `contributors` above the contributor names
                     $errors['contributors'][] = __(
-                        "plugins.generic.backendUiExample.requiredContributorFields.contributorMissing.{$fieldName}",
+                        "plugins.generic.backendUiExample.submissionWizardRequiredField.contributorMissing.{$fieldName}",
                         ['name' => $author->getFullName()]
                     );
                 }

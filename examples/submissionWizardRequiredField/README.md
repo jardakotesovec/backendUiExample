@@ -1,4 +1,4 @@
-# Example: make existing fields required
+# Example: make fields of the submission wizard required
 
 Shows how a plugin can require fields that are optional in the application. Here each contributor of a submission needs at least one affiliation and one CRediT role.
 
@@ -13,10 +13,10 @@ Start a new submission as an author.
 
 ## Files
 
-| File                                   | What it does                                                  |
-| -------------------------------------- | ------------------------------------------------------------- |
-| `RequiredContributorFieldsExample.php` | The whole example: form, API validation, validation on submit |
-| `locale/en/locale.po`                  | The error messages                                            |
+| File                                       | What it does                                                  |
+| ------------------------------------------ | ------------------------------------------------------------- |
+| `SubmissionWizardRequiredFieldExample.php` | The whole example: form, API validation, validation on submit |
+| `locale/en/locale.po`                      | The error messages                                            |
 
 The example is wired in with one line in `BackendUiExamplePlugin::register()`. It is PHP only: it has no Vue components and nothing in the JavaScript build of the plugin.
 
@@ -32,5 +32,5 @@ The example is wired in with one line in `BackendUiExamplePlugin::register()`. I
 
 - **Three places, each for a reason.** The form check runs in the browser and tells the author early. The API check is the one that can be trusted. The check on submit catches contributors that were not saved through the form, such as the submitting author, who is added from the user profile.
 - **Anonymous contributors are left out on purpose.** The affiliations field is not shown for them. The CRediT roles field is, see `getContributorTypes()` to require a role from them too.
-- **Adapt the fields** in `RequiredContributorFieldsExample::REQUIRED_FIELDS`, and the messages in the locale file.
+- **Adapt the fields** in `SubmissionWizardRequiredFieldExample::REQUIRED_FIELDS`, and the messages in the locale file.
 - **The required mark and the error of the affiliations and CRediT roles fields need a change in the UI library that is not in a release yet.** See [pkp/ui-library#1080](https://github.com/pkp/ui-library/pull/1080). Without it the form still refuses to save, but does not show why.

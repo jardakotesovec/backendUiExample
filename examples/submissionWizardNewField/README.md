@@ -1,4 +1,4 @@
-# Example: add a required field to the submission
+# Example: add a new field to the submission wizard
 
 Shows how a plugin can add its own field to the submission, without changing the application. The field is called "Custom Statement" here and is required.
 
@@ -14,10 +14,10 @@ Start a new submission as an author.
 
 ## Files
 
-| File                         | What it does                                                              |
-| ---------------------------- | ------------------------------------------------------------------------- |
-| `SubmissionFieldExample.php` | The whole example: storage, form field, validation on submit, review step |
-| `locale/en/locale.po`        | The label and the description of the field                                |
+| File                                  | What it does                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------- |
+| `SubmissionWizardNewFieldExample.php` | The whole example: storage, form field, validation on submit, review step |
+| `locale/en/locale.po`                 | The label and the description of the field                                |
 
 The example is wired in with one line in `BackendUiExamplePlugin::register()`. It is PHP only: it has no Vue components and nothing in the JavaScript build of the plugin.
 
@@ -32,7 +32,7 @@ The example is wired in with one line in `BackendUiExamplePlugin::register()`. I
 
 ## Good to know
 
-- **Adapt the field** with `SubmissionFieldExample::PROP` and the locale file. Pick a property name that the application is unlikely to add itself later. For another field, repeat the four steps of the class.
+- **Adapt the field** with `SubmissionWizardNewFieldExample::PROP` and the locale file. Pick a property name that the application is unlikely to add itself later. For another field, repeat the four steps of the class.
 - **To make the field optional**, remove `isRequired` from the form field and the `Submission::validateSubmit` hook.
 - **Required is enforced on submit, not on save.** The forms of the wizard save automatically while they are incomplete. `isRequired` on the form field only shows the required mark there. The error from `Submission::validateSubmit` is keyed by the name of the field, so the wizard shows it on the field and in the review step.
 - **The field in the review step needs a change in pkp-lib that is not in a release yet.** The hook has to pass the language of the panel, see [pkp/pkp-lib#13994](https://github.com/pkp/pkp-lib/pull/13994). Without it the field is not shown in the review step, everything else works.

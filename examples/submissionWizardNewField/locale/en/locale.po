@@ -4,10 +4,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en\n"
 
-msgid "plugins.generic.backendUiExample.submissionField.customStatement.label"
+msgid "plugins.generic.backendUiExample.submissionWizardNewField.customStatement.label"
 msgstr "Custom Statement"
 
-msgid "plugins.generic.backendUiExample.submissionField.customStatement.description"
+msgid "plugins.generic.backendUiExample.submissionWizardNewField.customStatement.description"
 msgstr ""
 "An example of a required field added by a plugin. Describe here what the "
 "author is expected to enter. See the <a "

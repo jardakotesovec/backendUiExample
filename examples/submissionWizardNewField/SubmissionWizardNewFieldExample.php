@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @file examples/submissionField/SubmissionFieldExample.php
+ * @file examples/submissionWizardNewField/SubmissionWizardNewFieldExample.php
  *
  * Copyright (c) 2026 Simon Fraser University
  * Copyright (c) 2026 John Willinsky
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
- * @brief Example: add a required field to the submission.
+ * @brief Example: add a new field to the submission wizard.
  *
  * The field is a property of the publication. It is shown under "Details"
  * in the submission wizard and in the Title & Abstract form of the workflow.
  */
 
-namespace APP\plugins\generic\backendUiExample\examples\submissionField;
+namespace APP\plugins\generic\backendUiExample\examples\submissionWizardNewField;
 
 use APP\submission\Submission;
 use APP\template\TemplateManager;
@@ -24,7 +24,7 @@ use PKP\facades\Locale;
 use PKP\plugins\Hook;
 use PKP\plugins\Plugin;
 
-class SubmissionFieldExample
+class SubmissionWizardNewFieldExample
 {
     /**
      * The name of the publication property.
@@ -36,7 +36,7 @@ class SubmissionFieldExample
     /**
      * The prefix of the locale keys of the field, see `.label` and `.description` in the locale file.
      */
-    public const LOCALE_KEY = 'plugins.generic.backendUiExample.submissionField.customStatement';
+    public const LOCALE_KEY = 'plugins.generic.backendUiExample.submissionWizardNewField.customStatement';
 
     public function __construct(protected Plugin $plugin)
     {
@@ -45,7 +45,7 @@ class SubmissionFieldExample
     public function register(): void
     {
         // This example keeps its own locale file next to its code
-        Locale::registerPath($this->plugin->getPluginPath() . '/examples/submissionField/locale');
+        Locale::registerPath($this->plugin->getPluginPath() . '/examples/submissionWizardNewField/locale');
 
         Hook::add('Schema::get::publication', $this->addToPublicationSchema(...));
         Hook::add('Form::config::before', $this->addToDetailsForm(...));
