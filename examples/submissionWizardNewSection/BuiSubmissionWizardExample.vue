@@ -1,34 +1,43 @@
 <template>
   <div class="container">
     <label class="confirmation">
-      <input v-model="isConfirmed" type="checkbox" @change="onChange" />
+      <input v-model="isConfirmed" type="checkbox" @change="save" />
       {{
         t("plugins.generic.backendUiExample.submissionWizardNewSection.confirm")
       }}
     </label>
-    <!-- Shown once the review step has validated the submission -->
-    <PkpNotification v-for="error in errors" :key="error" type="warning">
-      {{ error }}
-    </PkpNotification>
+    <!-- Not shown once ticked: the errors are from the last time the review step validated -->
+    <template v-if="!isConfirmed">
+      <PkpNotification
+        v-for="error in sectionErrors"
+        :key="error"
+        type="warning"
+      >
+        {{ error }}
+      </PkpNotification>
+    </template>
   </div>
 </template>
 
 <script setup>
 import { computed, ref } from "vue";
-import { useSectionErrors } from "./sectionErrors.js";
 
 const { useLocalize } = pkp.modules.useLocalize;
 const { useUrl } = pkp.modules.useUrl;
 const { useFetch } = pkp.modules.useFetch;
 
-// The props given in SubmissionWizardNewSectionExample.php
 const props = defineProps({
+  // The props given in SubmissionWizardNewSectionExample.php
   submissionId: { type: [String, Number], required: true },
   confirmed: { type: Boolean, default: false },
+  // Passed by the wizard: the errors of the submission, from the last time the review step validated it
+  errors: { type: Object, default: () => ({}) },
 });
 
 const { t } = useLocalize();
-const errors = useSectionErrors();
+
+// Under the name used in SubmissionWizardNewSectionExample::validateSubmit()
+const sectionErrors = computed(() => props.errors.customConfirmation || []);
 
 const isConfirmed = ref(props.confirmed);
 
@@ -38,12 +47,6 @@ const { fetch: save } = useFetch(apiUrl, {
   method: "PUT",
   body: computed(() => ({ customConfirmation: isConfirmed.value })),
 });
-
-function onChange() {
-  // The error no longer describes what is shown, the review step validates again
-  errors.value = [];
-  save();
-}
 </script>
 
 <style scoped>

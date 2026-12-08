@@ -122,7 +122,8 @@ class SubmissionWizardNewSectionExample
      * 3. Submit: block the submission until the author has confirmed.
      *
      * The wizard does not know where to show an error of a section of a plugin.
-     * The components of the example take it from the wizard themselves, see sectionErrors.js
+     * It passes all errors to the components of the example as the `errors` prop,
+     * and they show the one reported here.
      */
     public function validateSubmit(string $hookName, array $args): bool
     {

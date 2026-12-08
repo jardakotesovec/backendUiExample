@@ -41,7 +41,7 @@ If you are new to this, start with [settingsNewTab](examples/settingsNewTab) and
 | Open a dialog or a side modal                                   | [componentBasics](examples/componentBasics), `BuiBasicsModals.vue`; from an action in [managerNewAction](examples/managerNewAction)                                                                       |
 | Style with the CSS variables of the application                 | [componentBasics](examples/componentBasics), `BuiBasicsStyling.vue`                                                                                                                                       |
 | Save data through the API                                       | [submissionWizardNewSection](examples/submissionWizardNewSection), `BuiSubmissionWizardExample.vue`                                                                                                       |
-| Show the errors of the submission wizard                        | [submissionWizardNewSection](examples/submissionWizardNewSection), `sectionErrors.js`                                                                                                                     |
+| Show the errors of the submission wizard                        | [submissionWizardNewSection](examples/submissionWizardNewSection)                                                                                                                                         |
 | **Stores**                                                      |                                                                                                                                                                                                           |
 | Change what a function of a store returns                       | [workflowNewMenuItem](examples/workflowNewMenuItem), [managerNewAction](examples/managerNewAction)                                                                                                        |
 | Keep data of the plugin on a store                              | [managerNewColumn](examples/managerNewColumn)                                                                                                                                                             |
@@ -71,7 +71,10 @@ Each example keeps its texts in its own `locale` folder only to have everything 
 
 ## Requirements of the examples
 
-One example relies on a change of the application that is not in a release yet: [submissionWizardNewField](examples/submissionWizardNewField) needs it to show the field in the review step, see its README. Everything else works without it.
+Two examples rely on a change of the application that is not in a release yet, see their READMEs. Everything else works without it.
+
+- [submissionWizardNewField](examples/submissionWizardNewField) needs it to show the field in the review step.
+- [submissionWizardNewSection](examples/submissionWizardNewSection) needs it to show the error of the section.
 
 ## Check list to set up build step in your plugin
 

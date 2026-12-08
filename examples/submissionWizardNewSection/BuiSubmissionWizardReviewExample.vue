@@ -1,10 +1,10 @@
 <template>
   <div class="review-container">
     <h3>{{ title }}</h3>
-    <PkpNotification v-for="error in errors" :key="error" type="warning">
+    <PkpNotification v-for="error in sectionErrors" :key="error" type="warning">
       {{ error }}
     </PkpNotification>
-    <p v-if="!errors.length">
+    <p v-if="!sectionErrors.length">
       {{
         t(
           "plugins.generic.backendUiExample.submissionWizardNewSection.review.confirmed",
@@ -15,17 +15,22 @@
 </template>
 
 <script setup>
-import { useSectionErrors } from "./sectionErrors.js";
+import { computed } from "vue";
 
 const { useLocalize } = pkp.modules.useLocalize;
 
-// The props given in SubmissionWizardNewSectionExample.php
-defineProps({ title: { type: String, required: true } });
+const props = defineProps({
+  // The prop given in SubmissionWizardNewSectionExample.php
+  title: { type: String, required: true },
+  // Passed by the wizard: the errors of the submission, the review step has just validated it
+  errors: { type: Object, default: () => ({}) },
+});
 
 const { t } = useLocalize();
 
-// The review step has just validated the submission, so no error means confirmed
-const errors = useSectionErrors();
+// Under the name used in SubmissionWizardNewSectionExample::validateSubmit().
+// No error means that the author has confirmed.
+const sectionErrors = computed(() => props.errors.customConfirmation || []);
 </script>
 
 <style scoped>
