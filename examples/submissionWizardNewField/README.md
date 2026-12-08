@@ -2,6 +2,8 @@
 
 Shows how a plugin can add its own field to the submission, without changing the application. The field is called "Custom Statement" here and is required.
 
+![The field in the Details step](screenshot.png)
+
 ## Where to see it
 
 Start a new submission as an author.

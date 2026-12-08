@@ -1,17 +1,27 @@
 <template>
   <PkpTable>
     <template #label>
-      <h3 class="">
-        {{ t("plugins.generic.backendUiExample.publicationsListing") }}
+      <h3>
+        {{
+          t("plugins.generic.backendUiExample.workflowNewMenuItem.publications")
+        }}
       </h3>
     </template>
     <PkpTableHeader>
-      <PkpTableColumn>{{
-        t("plugins.generic.backendUiExample.publicationsListing.id")
-      }}</PkpTableColumn>
-      <PkpTableColumn>{{
-        t("plugins.generic.backendUiExample.publicationsListing.title")
-      }}</PkpTableColumn>
+      <PkpTableColumn>
+        {{
+          t(
+            "plugins.generic.backendUiExample.workflowNewMenuItem.publications.id",
+          )
+        }}
+      </PkpTableColumn>
+      <PkpTableColumn>
+        {{
+          t(
+            "plugins.generic.backendUiExample.workflowNewMenuItem.publications.title",
+          )
+        }}
+      </PkpTableColumn>
     </PkpTableHeader>
     <PkpTableBody>
       <PkpTableRow
@@ -33,5 +43,7 @@
 const { useLocalize } = pkp.modules.useLocalize;
 
 const { t, localizeSubmission } = useLocalize();
+
+// The submission is passed in the props of the item, see index.js
 defineProps({ submission: { type: Object, required: true } });
 </script>

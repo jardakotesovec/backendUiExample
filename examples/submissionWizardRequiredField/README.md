@@ -2,6 +2,8 @@
 
 Shows how a plugin can require fields that are optional in the application. Here each contributor of a submission needs at least one affiliation and one CRediT role.
 
+![The required fields in the contributor form](screenshot.png)
+
 ## Where to see it
 
 Start a new submission as an author.

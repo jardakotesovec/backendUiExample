@@ -20,7 +20,6 @@ use APP\submission\Submission;
 use PKP\author\contributorRole\ContributorType;
 use PKP\components\forms\FormComponent;
 use PKP\components\forms\publication\ContributorForm;
-use PKP\facades\Locale;
 use PKP\plugins\Hook;
 use PKP\plugins\Plugin;
 
@@ -40,9 +39,6 @@ class SubmissionWizardRequiredFieldExample
 
     public function register(): void
     {
-        // This example keeps its own locale file next to its code
-        Locale::registerPath($this->plugin->getPluginPath() . '/examples/submissionWizardRequiredField/locale');
-
         Hook::add('Form::config::before', $this->addToContributorForm(...));
         Hook::add('Author::validate', $this->validateContributor(...));
         Hook::add('Submission::validateSubmit', $this->validateSubmit(...));

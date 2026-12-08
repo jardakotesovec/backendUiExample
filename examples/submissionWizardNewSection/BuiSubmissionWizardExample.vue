@@ -1,18 +1,29 @@
 <template>
   <div class="container">
-    <h4>Custom Wizard Component</h4>
     <p>
-      This is a custom component dynamically injected into the submission
-      wizard.
+      {{
+        t(
+          "plugins.generic.backendUiExample.submissionWizardNewSection.section.text",
+        )
+      }}
     </p>
-    <p class="submission-info">Submission ID: {{ submissionId }}</p>
-    <div class="content-area">
-      <p>You can add any custom interactive elements here.</p>
-    </div>
+    <p class="submission-info">
+      {{
+        t(
+          "plugins.generic.backendUiExample.submissionWizardNewSection.submissionId",
+          { id: submissionId },
+        )
+      }}
+    </p>
   </div>
 </template>
 
 <script setup>
+const { useLocalize } = pkp.modules.useLocalize;
+
+const { t } = useLocalize();
+
+// The props given in SubmissionWizardNewSectionExample.php
 defineProps({ submissionId: { type: [String, Number], required: true } });
 </script>
 
@@ -23,12 +34,6 @@ defineProps({ submissionId: { type: [String, Number], required: true } });
   padding: var(--spacing-4);
   margin: var(--spacing-4) 0;
   background-color: var(--background-color-secondary);
-}
-
-.container h4 {
-  color: var(--text-color-heading);
-  font: var(--font-lg-bold);
-  margin: 0 0 var(--spacing-2) 0;
 }
 
 .container p {
@@ -43,11 +48,5 @@ defineProps({ submissionId: { type: [String, Number], required: true } });
   background-color: var(--background-color-default);
   padding: var(--spacing-2);
   border-radius: var(--radius);
-}
-
-.content-area {
-  margin-top: var(--spacing-3);
-  padding-top: var(--spacing-3);
-  border-top: 1px solid var(--border-color-light);
 }
 </style>

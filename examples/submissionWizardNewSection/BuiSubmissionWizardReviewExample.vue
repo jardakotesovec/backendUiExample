@@ -1,20 +1,33 @@
 <template>
   <div class="review-container">
     <h3>{{ title }}</h3>
-    <p>Custom review component for submission ID: {{ submissionId }}</p>
-    <div class="review-content">
-      <p>
-        This is an example review component that can be dynamically rendered in
-        the submission wizard review step.
-      </p>
-    </div>
+    <p>
+      {{
+        t(
+          "plugins.generic.backendUiExample.submissionWizardNewSection.review.text",
+        )
+      }}
+    </p>
+    <p>
+      {{
+        t(
+          "plugins.generic.backendUiExample.submissionWizardNewSection.submissionId",
+          { id: submissionId },
+        )
+      }}
+    </p>
   </div>
 </template>
 
 <script setup>
+const { useLocalize } = pkp.modules.useLocalize;
+
+const { t } = useLocalize();
+
+// The props given in SubmissionWizardNewSectionExample.php
 defineProps({
   submissionId: { type: [String, Number], required: true },
-  title: { type: String, default: "Review Component" },
+  title: { type: String, required: true },
 });
 </script>
 
@@ -36,13 +49,7 @@ defineProps({
 
 .review-container p {
   color: var(--text-color-default);
-  font: var(--font-lg-normal);
+  font: var(--font-base-normal);
   margin: var(--spacing-2) 0;
-}
-
-.review-content {
-  margin-top: var(--spacing-3);
-  padding-top: var(--spacing-3);
-  border-top: 1px solid var(--border-color-light);
 }
 </style>

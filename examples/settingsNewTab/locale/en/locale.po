@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "plugins.generic.backendUiExample.settingsNewTab.tab"
+msgstr "Example: New Tab"
+
+msgid "plugins.generic.backendUiExample.settingsNewTab.intro"
+msgstr "This tab and the Vue component in it are added by a plugin."
+
+msgid "plugins.generic.backendUiExample.settingsNewTab.counter"
+msgstr "The component is interactive"
+
+msgid "plugins.generic.backendUiExample.settingsNewTab.counter.button"
+msgstr "Count is {$count}"
+
+msgid "plugins.generic.backendUiExample.settingsNewTab.form"
+msgstr "A form created in PHP"
+
+msgid "plugins.generic.backendUiExample.settingsNewTab.form.title"
+msgstr "Form Title Example"

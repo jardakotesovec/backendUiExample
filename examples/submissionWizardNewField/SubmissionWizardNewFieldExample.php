@@ -20,7 +20,6 @@ use APP\template\TemplateManager;
 use PKP\components\forms\FieldRichTextarea;
 use PKP\components\forms\FormComponent;
 use PKP\components\forms\publication\TitleAbstractForm;
-use PKP\facades\Locale;
 use PKP\plugins\Hook;
 use PKP\plugins\Plugin;
 
@@ -44,9 +43,6 @@ class SubmissionWizardNewFieldExample
 
     public function register(): void
     {
-        // This example keeps its own locale file next to its code
-        Locale::registerPath($this->plugin->getPluginPath() . '/examples/submissionWizardNewField/locale');
-
         Hook::add('Schema::get::publication', $this->addToPublicationSchema(...));
         Hook::add('Form::config::before', $this->addToDetailsForm(...));
         Hook::add('Submission::validateSubmit', $this->validateSubmit(...));
