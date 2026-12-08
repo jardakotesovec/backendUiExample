@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "plugins.generic.backendUiExample.managerNewAction.action"
+msgstr "Custom action"
+
+msgid "plugins.generic.backendUiExample.managerNewAction.dialog.title"
+msgstr "Custom action on file"
+
+msgid "plugins.generic.backendUiExample.managerNewAction.dialog.message"
+msgstr "Do you want to run the custom action on the file {$fileName} of the submission {$submissionTitle}? It opens the submission library."
+
+msgid "plugins.generic.backendUiExample.managerNewAction.dialog.yes"
+msgstr "Yes"
+
+msgid "plugins.generic.backendUiExample.managerNewAction.dialog.no"
+msgstr "No"

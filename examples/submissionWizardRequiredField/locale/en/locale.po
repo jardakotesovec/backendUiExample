@@ -1,0 +1,8 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "plugins.generic.backendUiExample.submissionWizardRequiredField.contributorMissing"
+msgstr "{$name} has no bio statement. Edit the contributor and add it."

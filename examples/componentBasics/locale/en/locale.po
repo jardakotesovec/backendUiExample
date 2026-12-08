@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "plugins.generic.backendUiExample.componentBasics.tab"
+msgstr "Example: Component Basics"
+
+msgid "plugins.generic.backendUiExample.componentBasics.translation"
+msgstr "Translated texts"
+
+msgid "plugins.generic.backendUiExample.componentBasics.translation.description"
+msgstr "The texts of a component come from the locale files of the plugin."
+
+msgid "plugins.generic.backendUiExample.componentBasics.translation.withParameter"
+msgstr "A text can have parameters: you are logged in as {$name}."
+
+msgid "plugins.generic.backendUiExample.componentBasics.fetch"
+msgstr "Data from the API, shown with components of the ui-library"
+
+msgid "plugins.generic.backendUiExample.componentBasics.fetch.description"
+msgstr "The issues of the journal are fetched from the API. The arrows change the order in the browser only."
+
+msgid "plugins.generic.backendUiExample.componentBasics.modals"
+msgstr "Dialog and side modal"
+
+msgid "plugins.generic.backendUiExample.componentBasics.modals.description"
+msgstr "Both are opened from the code of the component."
+
+msgid "plugins.generic.backendUiExample.componentBasics.modals.openDialog"
+msgstr "Open Dialog"
+
+msgid "plugins.generic.backendUiExample.componentBasics.modals.openSideModal"
+msgstr "Open Side Modal"
+
+msgid "plugins.generic.backendUiExample.componentBasics.dialog.title"
+msgstr "Submit Article"
+
+msgid "plugins.generic.backendUiExample.componentBasics.dialog.message"
+msgstr "Are you sure you want to submit this article?"
+
+msgid "plugins.generic.backendUiExample.componentBasics.dialog.yes"
+msgstr "Yes"
+
+msgid "plugins.generic.backendUiExample.componentBasics.dialog.no"
+msgstr "No"
+
+msgid "plugins.generic.backendUiExample.componentBasics.sideModal.title"
+msgstr "Side Modal Example"
+
+msgid "plugins.generic.backendUiExample.componentBasics.sideModal.content"
+msgstr "Content of the side modal"
+
+msgid "plugins.generic.backendUiExample.componentBasics.sideModal.submit"
+msgstr "Submit & Close"
+
+msgid "plugins.generic.backendUiExample.componentBasics.styling"
+msgstr "Own styles"
+
+msgid "plugins.generic.backendUiExample.componentBasics.styling.description"
+msgstr "The heading and the box below are styled by the component, with the CSS variables of the application."
