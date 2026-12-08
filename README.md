@@ -2,7 +2,7 @@
 
 Examples of how a plugin can extend the backend of OJS, OMP and OPS, with its own Vue components where they are needed. Each example covers one scenario and lives in its own folder with a README, so that you can read just the one you need.
 
-Compatible with upcoming OJS 3.5 release candidate. For version 3.4 check the `stable-3_4_0` branch.
+Compatible with 3.5 and with the `main` branch of the applications (the upcoming 3.6). For version 3.4 check the `stable-3_4_0` branch.
 
 ## Find your scenario
 
@@ -18,7 +18,7 @@ Compatible with upcoming OJS 3.5 release candidate. For version 3.4 check the `s
 | Add an action to the rows                                                               | [managerNewAction](examples/managerNewAction)                           | Vue      |
 | **Submission wizard**                                                                   |                                                                         |          |
 | Add a field to an existing form                                                         | [submissionWizardNewField](examples/submissionWizardNewField)           | PHP      |
-| Make existing fields required                                                           | [submissionWizardRequiredField](examples/submissionWizardRequiredField) | PHP      |
+| Make an existing field required                                                         | [submissionWizardRequiredField](examples/submissionWizardRequiredField) | PHP      |
 | Add a section of my own to a step                                                       | [submissionWizardNewSection](examples/submissionWizardNewSection)       | PHP, Vue |
 | **Inside my component**                                                                 |                                                                         |          |
 | Translate texts, fetch data, use components of the ui-library, open dialogs, add styles | [componentBasics](examples/componentBasics)                             | Vue      |
@@ -69,10 +69,7 @@ Each example keeps its texts in its own `locale` folder only to have everything 
 
 ## Requirements of the examples
 
-Two examples rely on changes of the application that are not in a release yet, see their READMEs:
-
-- [submissionWizardNewField](examples/submissionWizardNewField) needs [pkp/pkp-lib#13994](https://github.com/pkp/pkp-lib/pull/13994) to show the field in the review step.
-- [submissionWizardRequiredField](examples/submissionWizardRequiredField) needs [pkp/ui-library#1080](https://github.com/pkp/ui-library/pull/1080).
+One example relies on a change of the application that is not in a release yet: [submissionWizardNewField](examples/submissionWizardNewField) needs it to show the field in the review step, see its README. Everything else works without it.
 
 ## Check list to set up build step in your plugin
 
