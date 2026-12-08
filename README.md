@@ -20,7 +20,7 @@ Compatible with 3.5 and with the `main` branch of the applications (the upcoming
 | Add a field to an existing form                                                         | [submissionWizardNewField](examples/submissionWizardNewField)           | PHP      |
 | Make an existing field required                                                         | [submissionWizardRequiredField](examples/submissionWizardRequiredField) | PHP      |
 | Add a section of my own to a step                                                       | [submissionWizardNewSection](examples/submissionWizardNewSection)       | PHP, Vue |
-| **Inside my component**                                                                 |                                                                         |          |
+| **Vue component basics**                                                                |                                                                         |          |
 | Translate texts, fetch data, use components of the ui-library, open dialogs, add styles | [componentBasics](examples/componentBasics)                             | Vue      |
 
 If you are new to this, start with [settingsNewTab](examples/settingsNewTab) and [componentBasics](examples/componentBasics).
@@ -34,7 +34,7 @@ If you are new to this, start with [settingsNewTab](examples/settingsNewTab) and
 | Add a component through a store of the page                     | [workflowNewContent](examples/workflowNewContent), [managerNewColumn](examples/managerNewColumn)                                       |
 | Add a component through the data that PHP prepares for the page | [submissionWizardNewSection](examples/submissionWizardNewSection)                                                                      |
 | Pass data from PHP to a component                               | [settingsNewTab](examples/settingsNewTab), [submissionWizardNewSection](examples/submissionWizardNewSection)                           |
-| **Inside a component**                                          |                                                                                                                                        |
+| **Writing a Vue component**                                     |                                                                                                                                        |
 | Translate texts, with parameters                                | [componentBasics](examples/componentBasics), `BuiBasicsTranslation.vue`                                                                |
 | Fetch data from the API                                         | [componentBasics](examples/componentBasics), `BuiBasicsFetch.vue`                                                                      |
 | Use components of the ui-library                                | A list in [componentBasics](examples/componentBasics), a table in [workflowNewMenuItem](examples/workflowNewMenuItem)                  |
