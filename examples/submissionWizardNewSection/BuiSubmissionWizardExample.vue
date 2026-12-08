@@ -1,52 +1,66 @@
 <template>
   <div class="container">
-    <p>
+    <label class="confirmation">
+      <input v-model="isConfirmed" type="checkbox" @change="onChange" />
       {{
-        t(
-          "plugins.generic.backendUiExample.submissionWizardNewSection.section.text",
-        )
+        t("plugins.generic.backendUiExample.submissionWizardNewSection.confirm")
       }}
-    </p>
-    <p class="submission-info">
-      {{
-        t(
-          "plugins.generic.backendUiExample.submissionWizardNewSection.submissionId",
-          { id: submissionId },
-        )
-      }}
-    </p>
+    </label>
+    <!-- Shown once the review step has validated the submission -->
+    <PkpNotification v-for="error in errors" :key="error" type="warning">
+      {{ error }}
+    </PkpNotification>
   </div>
 </template>
 
 <script setup>
-const { useLocalize } = pkp.modules.useLocalize;
+import { computed, ref } from "vue";
+import { useSectionErrors } from "./sectionErrors.js";
 
-const { t } = useLocalize();
+const { useLocalize } = pkp.modules.useLocalize;
+const { useUrl } = pkp.modules.useUrl;
+const { useFetch } = pkp.modules.useFetch;
 
 // The props given in SubmissionWizardNewSectionExample.php
-defineProps({ submissionId: { type: [String, Number], required: true } });
+const props = defineProps({
+  submissionId: { type: [String, Number], required: true },
+  confirmed: { type: Boolean, default: false },
+});
+
+const { t } = useLocalize();
+const errors = useSectionErrors();
+
+const isConfirmed = ref(props.confirmed);
+
+// Saved to the submission as soon as it changes, the wizard saves its own forms in the same way
+const { apiUrl } = useUrl(`submissions/${props.submissionId}`);
+const { fetch: save } = useFetch(apiUrl, {
+  method: "PUT",
+  body: computed(() => ({ customConfirmation: isConfirmed.value })),
+});
+
+function onChange() {
+  // The error no longer describes what is shown, the review step validates again
+  errors.value = [];
+  save();
+}
 </script>
 
 <style scoped>
 .container {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacing-4);
   border: 1px solid var(--border-color-light);
   border-radius: var(--radius);
   padding: var(--spacing-4);
-  margin: var(--spacing-4) 0;
-  background-color: var(--background-color-secondary);
 }
 
-.container p {
+.confirmation {
+  display: flex;
+  align-items: center;
+  column-gap: var(--spacing-2);
   color: var(--text-color-default);
   font: var(--font-base-normal);
-  margin: var(--spacing-2) 0;
-}
-
-.submission-info {
-  color: var(--text-color-secondary);
-  font: var(--font-sm-normal);
-  background-color: var(--background-color-default);
-  padding: var(--spacing-2);
-  border-radius: var(--radius);
 }
 </style>

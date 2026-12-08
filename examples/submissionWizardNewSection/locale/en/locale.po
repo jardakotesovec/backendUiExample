@@ -10,14 +10,11 @@ msgstr "Custom section"
 msgid "plugins.generic.backendUiExample.submissionWizardNewSection.description"
 msgstr "A section added by a plugin. Describe here what the author is expected to do."
 
-msgid "plugins.generic.backendUiExample.submissionWizardNewSection.section.text"
-msgstr "This component is added by a plugin. It can show anything, and be as interactive as needed."
+msgid "plugins.generic.backendUiExample.submissionWizardNewSection.confirm"
+msgstr "I confirm what this section asks for."
 
-msgid "plugins.generic.backendUiExample.submissionWizardNewSection.submissionId"
-msgstr "Submission ID: {$id}"
+msgid "plugins.generic.backendUiExample.submissionWizardNewSection.required"
+msgstr "Confirm the custom section in the Upload Files step."
 
-msgid "plugins.generic.backendUiExample.submissionWizardNewSection.review.title"
-msgstr "Custom section"
-
-msgid "plugins.generic.backendUiExample.submissionWizardNewSection.review.text"
-msgstr "This block is added by a plugin. Show here what the author did in the custom section."
+msgid "plugins.generic.backendUiExample.submissionWizardNewSection.review.confirmed"
+msgstr "Confirmed."

@@ -1,18 +1,13 @@
 <template>
   <div class="review-container">
     <h3>{{ title }}</h3>
-    <p>
+    <PkpNotification v-for="error in errors" :key="error" type="warning">
+      {{ error }}
+    </PkpNotification>
+    <p v-if="!errors.length">
       {{
         t(
-          "plugins.generic.backendUiExample.submissionWizardNewSection.review.text",
-        )
-      }}
-    </p>
-    <p>
-      {{
-        t(
-          "plugins.generic.backendUiExample.submissionWizardNewSection.submissionId",
-          { id: submissionId },
+          "plugins.generic.backendUiExample.submissionWizardNewSection.review.confirmed",
         )
       }}
     </p>
@@ -20,20 +15,22 @@
 </template>
 
 <script setup>
+import { useSectionErrors } from "./sectionErrors.js";
+
 const { useLocalize } = pkp.modules.useLocalize;
+
+// The props given in SubmissionWizardNewSectionExample.php
+defineProps({ title: { type: String, required: true } });
 
 const { t } = useLocalize();
 
-// The props given in SubmissionWizardNewSectionExample.php
-defineProps({
-  submissionId: { type: [String, Number], required: true },
-  title: { type: String, required: true },
-});
+// The review step has just validated the submission, so no error means confirmed
+const errors = useSectionErrors();
 </script>
 
 <style scoped>
 .review-container {
-  border: 2px solid var(--color-primary);
+  border: 1px solid var(--border-color-light);
   border-radius: var(--radius);
   padding: var(--spacing-4);
   margin: var(--spacing-4) 0;
@@ -50,6 +47,6 @@ defineProps({
 .review-container p {
   color: var(--text-color-default);
   font: var(--font-base-normal);
-  margin: var(--spacing-2) 0;
+  margin: var(--spacing-2) 0 0 0;
 }
 </style>

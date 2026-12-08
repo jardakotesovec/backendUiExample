@@ -10,12 +10,14 @@
  * @brief Example: add a section of your own to the submission wizard.
  *
  * The section is a Vue component of the plugin, added to the Upload Files step.
- * A second component shows it in the review step.
+ * It asks the author for a confirmation, which is required to submit.
+ * A second component shows the section in the review step.
  */
 
 namespace APP\plugins\generic\backendUiExample\examples\submissionWizardNewSection;
 
 use APP\core\Application;
+use APP\submission\Submission;
 use APP\template\TemplateManager;
 use PKP\plugins\Hook;
 use PKP\plugins\Plugin;
@@ -28,15 +30,44 @@ class SubmissionWizardNewSectionExample
      */
     public const STEP_ID = 'files';
 
+    /**
+     * The name of the submission property that the section saves.
+     *
+     * The errors of the section are reported under the same name.
+     */
+    public const PROP = 'customConfirmation';
+
     public function __construct(protected Plugin $plugin)
     {
     }
 
     public function register(): void
     {
+        Hook::add('Schema::get::submission', $this->addToSubmissionSchema(...));
         Hook::add('TemplateManager::display', $this->addToSubmissionWizard(...));
+        Hook::add('Submission::validateSubmit', $this->validateSubmit(...));
     }
 
+    /**
+     * 1. Storage: declare what the section saves as a property of the submission.
+     *
+     * The component of the section then saves it through the submission API.
+     */
+    public function addToSubmissionSchema(string $hookName, array $args): bool
+    {
+        $schema = $args[0]; /** @var \stdClass $schema */
+
+        $schema->properties->{self::PROP} = (object) [
+            'type' => 'boolean',
+            'validation' => ['nullable'],
+        ];
+
+        return Hook::CONTINUE;
+    }
+
+    /**
+     * 2. The wizard: add the section to a step, and a block to the review step.
+     */
     public function addToSubmissionWizard(string $hookName, array $args): bool
     {
         $templateMgr = $args[0]; /** @var TemplateManager $templateMgr */
@@ -52,8 +83,6 @@ class SubmissionWizardNewSectionExample
             ->getHandler()
             ->getAuthorizedContextObject(Application::ASSOC_TYPE_SUBMISSION);
 
-        // 1. The section: add it to the sections of a step.
-        //
         // The steps were prepared by the application and passed to the page.
         // A section with a `component` is rendered by that component, with the given props.
         $steps = $templateMgr->getState('steps');
@@ -64,26 +93,45 @@ class SubmissionWizardNewSectionExample
                     'name' => __('plugins.generic.backendUiExample.submissionWizardNewSection.name'),
                     'description' => __('plugins.generic.backendUiExample.submissionWizardNewSection.description'),
                     'component' => 'BuiSubmissionWizardExample',
-                    'props' => ['submissionId' => $submission->getId()],
+                    'props' => [
+                        'submissionId' => $submission->getId(),
+                        'confirmed' => (bool) $submission->getData(self::PROP),
+                    ],
                 ];
             }
         }
         unset($step);
         $templateMgr->setState(['steps' => $steps]);
 
-        // 2. The review step: add a block of your own after the blocks of the steps.
-        //
-        // It is rendered by the component with the given props, in the same way as the section.
+        // The review step shows a block for each of these, after the blocks of the steps.
+        // A block with a `component` is rendered in the same way as the section.
         $reviewSteps = $templateMgr->getTemplateVars('reviewSteps') ?: [];
         $reviewSteps[] = [
             'id' => 'buiReviewCustom',
             'component' => 'BuiSubmissionWizardReviewExample',
             'props' => [
-                'submissionId' => $submission->getId(),
-                'title' => __('plugins.generic.backendUiExample.submissionWizardNewSection.review.title'),
+                'title' => __('plugins.generic.backendUiExample.submissionWizardNewSection.name'),
             ],
         ];
         $templateMgr->assign('reviewSteps', $reviewSteps);
+
+        return Hook::CONTINUE;
+    }
+
+    /**
+     * 3. Submit: block the submission until the author has confirmed.
+     *
+     * The wizard does not know where to show an error of a section of a plugin.
+     * The components of the example take it from the wizard themselves, see sectionErrors.js
+     */
+    public function validateSubmit(string $hookName, array $args): bool
+    {
+        $errors = &$args[0]; /** @var array $errors */
+        $submission = $args[1]; /** @var Submission $submission */
+
+        if (!$submission->getData(self::PROP)) {
+            $errors[self::PROP] = [__('plugins.generic.backendUiExample.submissionWizardNewSection.required')];
+        }
 
         return Hook::CONTINUE;
     }
