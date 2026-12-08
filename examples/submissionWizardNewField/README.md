@@ -39,5 +39,4 @@ The example is wired in with one line in `BackendUiExamplePlugin::register()`. I
 - **Required is enforced on submit, not on save.** The forms of the wizard save automatically while they are incomplete. `isRequired` on the form field only shows the required mark there. The error from `Submission::validateSubmit` is keyed by the name of the field, so the wizard shows it on the field and in the review step.
 - **The field in the review step needs a change in pkp-lib that is not in a release yet.** The hook has to pass the language of the panel, see [pkp/pkp-lib#13994](https://github.com/pkp/pkp-lib/pull/13994) for `main` and [pkp/pkp-lib#14000](https://github.com/pkp/pkp-lib/pull/14000) for 3.5. Without it the field is not shown in the review step, everything else works.
 - **A field added to a form needs the `groupId` of its neighbours**, when the form has groups. Without it the field is not shown.
-- **The field is not anonymised.** It is returned with the publication like the title. With anonymous review, keep in mind what authors may reveal in it.
 - **The value is stored only.** It is not shown on the article page or exported, e.g. to JATS.
